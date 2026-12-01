@@ -56,8 +56,14 @@ export default defineConfig(({ mode, command }) => {
     build: {
       outDir: "../dist",
       emptyOutDir: true,
-      rollupOptions: {
-        output: { manualChunks: { supabase: ["@supabase/supabase-js"] } },
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              { name: "supabase", test: /node_modules[\\/]@supabase[\\/]/ },
+            ],
+          },
+        },
       },
     },
   };
