@@ -81,8 +81,7 @@ export function seoPlugin(env, root) {
         } else next();
       });
     },
-    async closeBundle() {
-      if (config.command !== "build") return;
+    async writeBundle() {
       const out = path.join(root, "dist");
       const index = await readFile(path.join(out, "index.html"), "utf8");
       const rootHead = seoHead(home, config.base);
